@@ -205,6 +205,9 @@ static XF86ModuleVersionInfo vesaVersionRec =
  * followed by "ModuleData".
  */
 _X_EXPORT XF86ModuleData vesaModuleData = { &vesaVersionRec, vesaSetup, NULL };
+#ifdef XF86_MODULE_VERSION_SUFFIX
+XF86_MODULE_VERSION_SUFFIX(vesa, VESA_VERSION_SUFFIX);
+#endif
 
 static void*
 vesaSetup(void *Module, void *Options, int *ErrorMajor, int *ErrorMinor)
